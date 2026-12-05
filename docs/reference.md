@@ -83,9 +83,21 @@ Block Library is an **Available** Capell package in the **Capell Essentials** pr
 - `PublicBlockPresentationData`
 - `PublicBlockViewReference`
 
+### Command signatures
+
+- `capell:blocks:list`
+
 ### Manifest action API
 
 - `sanitizeBlockHtml: Capell\BlockLibrary\Actions\SanitizeBlockHtmlAction`
+
+### Console command classes
+
+- `ListBlocksCommand`
+
+### Manifest contributions
+
+- `console-command: Capell\BlockLibrary\Manifest\BlockLibraryConsoleCommandsContribution`
 
 ### Health checks
 
@@ -136,6 +148,6 @@ Block Library is an **Available** Capell package in the **Capell Essentials** pr
 
 ## Data Model
 
-This package has no schema impact. It registers runtime behaviour through `Capell\BlockLibrary\Providers\BlockLibraryServiceProvider` while persistence remains with Capell core or required packages.
+This package has no schema impact. It extends Capell through `console-command` contributions instead of declaring package-owned tables.
 
 <!-- prettier-ignore-end -->

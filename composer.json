@@ -21,7 +21,7 @@
         "php": "^8.4",
         "capell-app/admin": "^1.0.79",
         "capell-app/core": "^1.0.79",
-        "filament/forms": "^5.7.6",
+        "filament/forms": "^5.12.1",
         "lorisleiva/laravel-actions": "*",
         "spatie/laravel-package-tools": "*"
     },

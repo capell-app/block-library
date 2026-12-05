@@ -36,7 +36,16 @@
             "Capell\\BlockLibrary\\Providers\\BlockLibraryServiceProvider"
         ]
     },
-    "contributes": [],
+    "contributes": [
+        {
+            "type": "console-command",
+            "class": "Capell\\BlockLibrary\\Manifest\\BlockLibraryConsoleCommandsContribution",
+            "commands": ["capell:blocks:list"],
+            "commandClasses": [
+                "Capell\\BlockLibrary\\Console\\Commands\\ListBlocksCommand"
+            ]
+        }
+    ],
     "database": {
         "migrations": false,
         "settings": false,
@@ -46,7 +55,8 @@
         "install": null,
         "setup": null,
         "demo": null,
-        "doctor": null
+        "doctor": null,
+        "listBlocks": "capell:blocks:list"
     },
     "actions": {
         "sanitizeBlockHtml": "Capell\\BlockLibrary\\Actions\\SanitizeBlockHtmlAction"

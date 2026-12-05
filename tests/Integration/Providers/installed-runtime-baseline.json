@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "521cc77de78770e73fff25fdf239bb2483c3a670",
+                "commit": "14902033dc81ac884d4df4deb876b55850b10d0a",
                 "providers": {
-                    "Providers/BlockLibraryServiceProvider.php": "21b0d6871bb93af4fd8effb160465409637100ec2ab1740ed3b1f54988d9daf1"
+                    "Providers/BlockLibraryServiceProvider.php": "e153e3e40e8ccf367a2cbb4262648328f89e347557877eaec3d5780ee700346b"
                 },
                 "configure": null
             },
@@ -405,12 +405,15 @@
                     "capell-block-library::builder-block": "Capell\\BlockLibrary\\View\\Components\\BuilderBlock"
                 },
                 "commands": {
+                    "capell:blocks:list": "Capell\\BlockLibrary\\Console\\Commands\\ListBlocksCommand",
                     "capell:layout-builder-install": "Capell\\LayoutBuilder\\Console\\Commands\\InstallCommand",
                     "capell:layout-builder-screenshot-fixture": "Capell\\LayoutBuilder\\Console\\Commands\\SeedLayoutBuilderScreenshotFixtureCommand",
                     "capell:layout-builder-widget-visual-regression": "Capell\\LayoutBuilder\\Console\\Commands\\WidgetVisualRegressionCommand",
                     "capell:layout-builder:prune-bulk-change-runs": "Capell\\LayoutBuilder\\Console\\Commands\\PruneLayoutBulkChangeRunsCommand",
                     "capell:layouts:bulk-change": "Capell\\LayoutBuilder\\Console\\Commands\\LayoutBulkChangeCommand",
+                    "capell:make:widget": "Capell\\LayoutBuilder\\Console\\Commands\\MakeWidgetCommand",
                     "capell:widget-snapshots:prune": "Capell\\LayoutBuilder\\Console\\Commands\\PrunePublicWidgetSnapshotsCommand",
+                    "capell:widgets:list": "Capell\\LayoutBuilder\\Console\\Commands\\ListWidgetsCommand",
                     "layout-builder:resync-preset": "Capell\\LayoutBuilder\\Console\\Commands\\ResyncLayoutPresetCommand"
                 },
                 "config-values": {
@@ -4727,6 +4730,9 @@
                 },
                 "blade": {
                     "capell-block-library::builder-block": "Capell\\BlockLibrary\\View\\Components\\BuilderBlock"
+                },
+                "commands": {
+                    "capell:blocks:list": "Capell\\BlockLibrary\\Console\\Commands\\ListBlocksCommand"
                 },
                 "config-values": {
                     "app.providers": [

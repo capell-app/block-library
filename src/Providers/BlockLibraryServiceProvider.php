@@ -14,6 +14,7 @@ use Capell\BlockLibrary\Actions\PruneUnreferencedBuilderBlockMediaAction;
 use Capell\BlockLibrary\Actions\RegisterBlockDefinitionProviderAction;
 use Capell\BlockLibrary\Actions\SanitizeBlockHtmlAction;
 use Capell\BlockLibrary\Actions\SeparateClonedBuilderBlockMediaAction;
+use Capell\BlockLibrary\Console\Commands\ListBlocksCommand;
 use Capell\BlockLibrary\Contracts\BlockDefinitionProvider;
 use Capell\BlockLibrary\Enums\BuilderBlockTarget;
 use Capell\BlockLibrary\Support\BlockPickerMetadataAdapter;
@@ -43,6 +44,7 @@ final class BlockLibraryServiceProvider extends AbstractPackageServiceProvider
         $package
             ->name(self::$name)
             ->hasTranslations()
+            ->hasCommand(ListBlocksCommand::class)
             ->hasViews(self::$name);
     }
 
