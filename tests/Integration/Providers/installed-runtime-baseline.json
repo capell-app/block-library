@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "14902033dc81ac884d4df4deb876b55850b10d0a",
+                "commit": "49fb25b638f62ecf32a407719cebcb5fa4f430dd",
                 "providers": {
                     "Providers/BlockLibraryServiceProvider.php": "e153e3e40e8ccf367a2cbb4262648328f89e347557877eaec3d5780ee700346b"
                 },
@@ -361,16 +361,6 @@
                             }
                         ],
                         "shared": false
-                    },
-                    "Capell\\LayoutBuilder\\Filament\\Extenders\\Page\\HeroPageSchemaExtender": {
-                        "concrete": [
-                            "<package:layout-builder>/src/Support/LayoutBuilderAdminRegistrar.php",
-                            "Capell\\LayoutBuilder\\Support\\LayoutBuilderAdminRegistrar():object bound=Capell\\LayoutBuilder\\Support\\LayoutBuilderAdminRegistrar",
-                            {
-                                "class": "Capell\\LayoutBuilder\\Filament\\Extenders\\Page\\HeroPageSchemaExtender"
-                            }
-                        ],
-                        "shared": true
                     },
                     "Capell\\LayoutBuilder\\Filament\\Resources\\Layouts\\Schemas\\Extenders\\LayoutSchemaExtender": {
                         "concrete": [
@@ -4663,8 +4653,7 @@
                         "Capell\\LayoutBuilder\\Support\\Rollback\\LayoutWidgetsPageStateContributor"
                     ],
                     "capell.page_schema.extenders": [
-                        "Capell\\LayoutBuilder\\Filament\\Resources\\Pages\\Schemas\\Extenders\\PageSchemaExtender",
-                        "Capell\\LayoutBuilder\\Filament\\Extenders\\Page\\HeroPageSchemaExtender"
+                        "Capell\\LayoutBuilder\\Filament\\Resources\\Pages\\Schemas\\Extenders\\PageSchemaExtender"
                     ]
                 },
                 "tags": {
@@ -4681,8 +4670,7 @@
                         "Capell\\LayoutBuilder\\Support\\Rollback\\LayoutWidgetsPageStateContributor"
                     ],
                     "capell.page_schema.extenders": [
-                        "Capell\\LayoutBuilder\\Filament\\Resources\\Pages\\Schemas\\Extenders\\PageSchemaExtender",
-                        "Capell\\LayoutBuilder\\Filament\\Extenders\\Page\\HeroPageSchemaExtender"
+                        "Capell\\LayoutBuilder\\Filament\\Resources\\Pages\\Schemas\\Extenders\\PageSchemaExtender"
                     ]
                 },
                 "views": {

@@ -10,7 +10,7 @@ Each block has a title and a short summary, and most have fields of their own, s
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/block-library).
 - **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/block-library).
-- **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.79`, `capell-app/core ^1.0.79`, `filament/forms ^5.12.1`, `lorisleiva/laravel-actions *`, `spatie/laravel-package-tools *`.
+- **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.79`, `capell-app/core ^1.0.87`, `filament/forms ^5.12.1`, `lorisleiva/laravel-actions *`, `spatie/laravel-package-tools *`.
 - **Install:** `composer require capell-app/block-library`.
 
 ## Quick Start
@@ -28,7 +28,7 @@ BlockDefinitionProvider and FilamentBuilderBlock define the extension boundary, 
 
 ## Limits And Pitfalls
 
-- Install the required Capell packages at the versions in `composer.json`: `capell-app/admin ^1.0.79`, `capell-app/core ^1.0.79`.
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/admin ^1.0.79`, `capell-app/core ^1.0.87`.
 - Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
 - Custom write integrations must preserve invalidation for `block-library` cache tags.
 
