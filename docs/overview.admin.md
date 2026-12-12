@@ -1,6 +1,6 @@
 ## What it does
 
-Block Library supplies 17 reusable Foundation blocks for page layouts: accordion, call to action, comparison, content, counter, divider, FAQ, features, hero, logos, pricing, stats, table, tabs, team, testimonial, and timeline.
+Block Library supplies 20 reusable Foundation blocks for page layouts: accordion, call to action, comparison, content, counter, divider, FAQ, features, gallery, hero, logos, media and text, newsletter, pricing, stats, table, tabs, team, testimonial, and timeline.
 
 ## Where it shows up
 

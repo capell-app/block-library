@@ -5,11 +5,17 @@
     $columns = (string) ($meta['columns'] ?? '3');
 @endphp
 
+@include('capell-block-library::blocks.tokens')
+
 <section {{ $attributes->merge(['class' => 'section section-features']) }}>
     @if ($title || $summary)
         <header class="mb-8">
             @if ($title)
-                <h2 class="text-3xl font-bold">{{ $title }}</h2>
+                <h2
+                    class="text-3xl font-[family-name:var(--capell-block-font-display,inherit)] font-bold"
+                >
+                    {{ $title }}
+                </h2>
             @endif
 
             @if ($summary)
@@ -25,10 +31,10 @@
     >
         @foreach ($features as $feature)
             <article
-                class="rounded-lg border border-slate-200 bg-white p-6 text-slate-900"
+                class="rounded-[var(--capell-block-radius,0.625rem)] border border-[var(--capell-block-line,light-dark(#e7e5e4,#44403c))] bg-[var(--capell-block-surface,light-dark(#fff,#1c1917))] p-[calc(1.5rem*var(--capell-block-density,1))] text-[var(--capell-block-ink,light-dark(#1c1917,#fafaf9))]"
             >
                 @if (filled($feature['icon'] ?? null))
-                    {!! svg($feature['icon'], 'mb-4 h-7 w-7 text-slate-500')->toHtml() !!}
+                    {!! svg($feature['icon'], 'mb-4 h-7 w-7 text-[var(--capell-block-ink-muted,light-dark(#57534e,#a8a29e))]')->toHtml() !!}
                 @endif
 
                 <h3 class="text-lg font-semibold">
@@ -36,13 +42,13 @@
                 </h3>
 
                 @if (filled($feature['description'] ?? null))
-                    <p class="mt-2 whitespace-pre-line text-slate-600">{{ $feature['description'] }}</p>
+                    <p class="mt-2 whitespace-pre-line text-[var(--capell-block-ink-muted,light-dark(#57534e,#a8a29e))]">{{ $feature['description'] }}</p>
                 @endif
 
                 @if (filled($feature['url'] ?? null))
                     <a
                         href="{{ $feature['url'] }}"
-                        class="mt-4 inline-flex font-semibold text-slate-950 hover:underline"
+                        class="mt-4 inline-flex font-semibold text-[var(--capell-block-ink,light-dark(#1c1917,#fafaf9))] hover:underline"
                     >
                         {{ __('capell-block-library::blocks.buttons.read_more') }}
                     </a>

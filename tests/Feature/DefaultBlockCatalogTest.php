@@ -135,7 +135,7 @@ it('sanitizes hostile rich text inside block catalog views', function (): void {
     ])->render();
 
     expect($html)->toContain('Safe summary', 'Safe link')
-        ->not->toContain('<script', '<iframe', 'onclick=', 'javascript:');
+        ->not->toContain('<script')->not->toContain('<iframe')->not->toContain('onclick=')->not->toContain('javascript:');
 });
 
 it('keeps every default public block view free of authoring and package internals', function (): void {

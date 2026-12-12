@@ -5,11 +5,17 @@
     $columns = (string) ($meta['columns'] ?? '4');
 @endphp
 
+@include('capell-block-library::blocks.tokens')
+
 <section {{ $attributes->merge(['class' => 'section section-logos']) }}>
     @if ($title || $summary)
         <header class="mb-8 text-center">
             @if ($title)
-                <h2 class="text-3xl font-bold">{{ $title }}</h2>
+                <h2
+                    class="text-3xl font-[family-name:var(--capell-block-font-display,inherit)] font-bold"
+                >
+                    {{ $title }}
+                </h2>
             @endif
 
             @if ($summary)
@@ -38,7 +44,7 @@
                 @if ($image && ($image['alt'] ?? null) === '' && filled($logo['name'] ?? null) && $logoUrl)
                     aria-label="{{ $logo['name'] }}"
                 @endif
-                class="flex min-h-24 items-center justify-center rounded-lg border border-slate-200 bg-white px-6 text-center text-lg font-semibold text-slate-600"
+                class="flex min-h-24 items-center justify-center rounded-[var(--capell-block-radius,0.625rem)] border border-[var(--capell-block-line,light-dark(#e7e5e4,#44403c))] bg-[var(--capell-block-surface,light-dark(#fff,#1c1917))] px-6 text-center text-lg font-semibold text-[var(--capell-block-ink-muted,light-dark(#57534e,#a8a29e))]"
             >
                 @if ($image)
                     <img

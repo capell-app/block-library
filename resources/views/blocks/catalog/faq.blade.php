@@ -6,6 +6,8 @@
     $group = 'faq-' . substr(hash('xxh128', (string) json_encode([$questions, $meta['capell_block_library_instance'] ?? 0], JSON_INVALID_UTF8_SUBSTITUTE)), 0, 8);
 @endphp
 
+@include('capell-block-library::blocks.tokens')
+
 <section
     {{ $attributes->merge(['class' => 'section section-faq']) }}
     x-data="{ openQuestion: {{ $firstOpen ? '0' : 'null' }} }"
@@ -13,7 +15,11 @@
     @if ($title || $summary)
         <header class="mb-6">
             @if ($title)
-                <h2 class="text-3xl font-bold">{{ $title }}</h2>
+                <h2
+                    class="text-3xl font-[family-name:var(--capell-block-font-display,inherit)] font-bold"
+                >
+                    {{ $title }}
+                </h2>
             @endif
 
             @if ($summary)
@@ -26,7 +32,9 @@
 
     <div class="space-y-3">
         @foreach ($questions as $question)
-            <article class="rounded-lg border border-slate-200 bg-white p-5">
+            <article
+                class="rounded-[var(--capell-block-radius,0.625rem)] border border-[var(--capell-block-line,light-dark(#e7e5e4,#44403c))] bg-[var(--capell-block-surface,light-dark(#fff,#1c1917))] p-[calc(1.25rem*var(--capell-block-density,1))]"
+            >
                 <button
                     type="button"
                     class="w-full cursor-pointer text-left font-semibold"
@@ -42,7 +50,7 @@
                 @if (filled($question['answer'] ?? null))
                     <div
                         id="{{ $group }}-panel-{{ $loop->index }}"
-                        class="prose mt-3 max-w-none text-slate-700"
+                        class="prose mt-3 max-w-none text-[var(--capell-block-ink-muted,light-dark(#57534e,#a8a29e))]"
                         x-show="openQuestion === {{ $loop->index }}"
                         x-cloak
                     >

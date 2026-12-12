@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Capell\Admin\Filament\Components\Forms\Editor\ContentBuilder;
 use Capell\BlockLibrary\Actions\PruneUnreferencedBuilderBlockMediaAction;
 use Capell\BlockLibrary\Actions\ResolveBuilderBlockMediaAction;
+use Capell\BlockLibrary\Actions\SeparateClonedBuilderBlockMediaAction;
 use Capell\Core\Models\Language;
 use Capell\Core\Models\Media;
 use Capell\Core\Models\Page;
@@ -136,3 +137,27 @@ it('shares block media across a page\'s languages and keeps it while any transla
     expect(PruneUnreferencedBuilderBlockMediaAction::run($french->refresh()))->toBe(1)
         ->and(builderBlockCollections($english))->toBe([]);
 });
+
+it('keeps a saved image block\'s media, then removes it with the block', function (string $type): void {
+    $translation = translationWithBuilderMedia([['type' => $type, 'data' => ['media_key' => PRUNE_KEEP_KEY]]], PRUNE_KEEP_KEY, PRUNE_DROP_KEY);
+
+    expect(PruneUnreferencedBuilderBlockMediaAction::run($translation))->toBe(1)
+        ->and(builderBlockCollections($translation))->toBe(['builder-block-' . PRUNE_KEEP_KEY]);
+})->with(['hero', 'gallery', 'media_split']);
+
+it('gives a duplicated image block its own copy of the media', function (string $type): void {
+    $translation = translationWithBuilderMedia([], PRUNE_KEEP_KEY);
+    $original = $translation->mediaOwner()->getMedia('builder-block-' . PRUNE_KEEP_KEY)->sole();
+    throw_unless($original instanceof Media, RuntimeException::class, 'Expected Capell media.');
+    $block = ['type' => $type, 'data' => ['media_key' => PRUNE_KEEP_KEY, 'image' => $original->uuid]];
+    $component = ContentBuilder::make('content');
+    $component->container(Schema::make(new SchemaStateHarness)->model($translation));
+    $component->rawState(['first' => $block, 'copy' => $block]);
+
+    SeparateClonedBuilderBlockMediaAction::run($component);
+
+    $state = $component->getRawState();
+    expect(data_get($state, 'copy.data.media_key'))->not->toBe(PRUNE_KEEP_KEY)
+        ->and(data_get($state, 'copy.data.image'))->not->toBe($original->uuid)
+        ->and(builderBlockCollections($translation))->toHaveCount(2);
+})->with(['hero', 'gallery', 'media_split']);

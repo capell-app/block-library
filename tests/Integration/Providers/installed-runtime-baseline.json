@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "49fb25b638f62ecf32a407719cebcb5fa4f430dd",
+                "commit": "5c8e6963d5a137b094e5fc7e035c5fd653899a53",
                 "providers": {
-                    "Providers/BlockLibraryServiceProvider.php": "e153e3e40e8ccf367a2cbb4262648328f89e347557877eaec3d5780ee700346b"
+                    "Providers/BlockLibraryServiceProvider.php": "0158c21f3cee719f66b52dabda409bfc8a0d5d565280b17f9cb859ab3218faf5"
                 },
                 "configure": null
             },
@@ -361,6 +361,17 @@
                             }
                         ],
                         "shared": false
+                    },
+                    "Capell\\LayoutBuilder\\Filament\\Extenders\\LayoutBuilderNewPageFormExtender": {
+                        "concrete": [
+                            "<vendor>/laravel/framework/src/Illuminate/Container/Container.php",
+                            "Illuminate\\Container\\Container( $container,  $parameters): bound=Illuminate\\Foundation\\Application",
+                            {
+                                "abstract": "Capell\\LayoutBuilder\\Filament\\Extenders\\LayoutBuilderNewPageFormExtender",
+                                "concrete": "Capell\\LayoutBuilder\\Filament\\Extenders\\LayoutBuilderNewPageFormExtender"
+                            }
+                        ],
+                        "shared": true
                     },
                     "Capell\\LayoutBuilder\\Filament\\Resources\\Layouts\\Schemas\\Extenders\\LayoutSchemaExtender": {
                         "concrete": [
@@ -722,6 +733,14 @@
                     ],
                     [
                         "builder-block",
+                        "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\GalleryBlock",
+                        "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\GalleryBlock",
+                        "Capell\\Admin\\Support\\CapellAdminManager",
+                        "admin",
+                        "context"
+                    ],
+                    [
+                        "builder-block",
                         "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\HeroBlock",
                         "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\HeroBlock",
                         "Capell\\Admin\\Support\\CapellAdminManager",
@@ -732,6 +751,22 @@
                         "builder-block",
                         "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\LogosBlock",
                         "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\LogosBlock",
+                        "Capell\\Admin\\Support\\CapellAdminManager",
+                        "admin",
+                        "context"
+                    ],
+                    [
+                        "builder-block",
+                        "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\MediaSplitBlock",
+                        "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\MediaSplitBlock",
+                        "Capell\\Admin\\Support\\CapellAdminManager",
+                        "admin",
+                        "context"
+                    ],
+                    [
+                        "builder-block",
+                        "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\NewsletterBlock",
+                        "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\NewsletterBlock",
                         "Capell\\Admin\\Support\\CapellAdminManager",
                         "admin",
                         "context"
@@ -837,6 +872,11 @@
                         ],
                         [
                             "builder-block",
+                            "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\GalleryBlock",
+                            "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\GalleryBlock"
+                        ],
+                        [
+                            "builder-block",
                             "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\HeroBlock",
                             "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\HeroBlock"
                         ],
@@ -844,6 +884,16 @@
                             "builder-block",
                             "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\LogosBlock",
                             "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\LogosBlock"
+                        ],
+                        [
+                            "builder-block",
+                            "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\MediaSplitBlock",
+                            "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\MediaSplitBlock"
+                        ],
+                        [
+                            "builder-block",
+                            "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\NewsletterBlock",
+                            "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\NewsletterBlock"
                         ],
                         [
                             "builder-block",
@@ -2134,6 +2184,123 @@
                                     "view": "capell-block-library::blocks.catalog.features"
                                 }
                             ],
+                            "gallery": [
+                                "Capell\\BlockLibrary\\Data\\BlockDefinitionData",
+                                {
+                                    "accessibilityContract": [
+                                        "Capell\\BlockLibrary\\Data\\BlockAccessibilityContractData",
+                                        {
+                                            "contrastPairs": [
+                                                "Text foreground and section background tokens meet WCAG AA contrast.",
+                                                "Interactive states preserve visible focus and hover contrast."
+                                            ],
+                                            "keyboardRules": [
+                                                "Expose links, buttons, tabs, accordions, and disclosures through native focusable controls.",
+                                                "Do not require pointer-only interaction for any public action."
+                                            ],
+                                            "mediaRules": [
+                                                "Images and logos require descriptive alternative text or explicit decorative treatment.",
+                                                "Motion, counters, and decorative dividers remain understandable when animation is unavailable."
+                                            ],
+                                            "semanticRules": [
+                                                "Render exactly one section landmark with a visible heading when a title is present.",
+                                                "Keep heading hierarchy controlled by the host page; do not emit a hard-coded h1."
+                                            ]
+                                        }
+                                    ],
+                                    "category": "foundation",
+                                    "compatibility": [
+                                        "Capell\\BlockLibrary\\Data\\BlockCompatibilityData",
+                                        {
+                                            "requiredPackages": [],
+                                            "requiresAccessibleTokenPairs": true,
+                                            "themeKeys": [],
+                                            "unsupportedThemeKeys": []
+                                        }
+                                    ],
+                                    "contentContract": [
+                                        "Capell\\BlockLibrary\\Data\\BlockContentContractData",
+                                        {
+                                            "accessibilityRules": [],
+                                            "allowEmptyCta": true,
+                                            "imageRatios": [],
+                                            "maxItems": null,
+                                            "optionalFields": [],
+                                            "requiredFields": [],
+                                            "requiresCta": false
+                                        }
+                                    ],
+                                    "defaultSettings": [],
+                                    "defaultVariant": [
+                                        "Capell\\BlockLibrary\\Data\\BlockVariantKey",
+                                        []
+                                    ],
+                                    "defaults": [],
+                                    "demoContentProvider": "Capell\\BlockLibrary\\Support\\DefaultBlockContentProvider",
+                                    "deprecated": false,
+                                    "deprecationNote": null,
+                                    "description": "Image grid or masonry wall with optional captions.",
+                                    "fixtureProvider": "Capell\\BlockLibrary\\Support\\DefaultBlockContentProvider",
+                                    "key": "gallery",
+                                    "label": "Gallery block",
+                                    "previewView": [
+                                        "Capell\\BlockLibrary\\Data\\AdminPreviewBlockViewReference",
+                                        {
+                                            "view": "capell-block-library::blocks.catalog.gallery"
+                                        }
+                                    ],
+                                    "publicView": [
+                                        "Capell\\BlockLibrary\\Data\\PublicBlockViewReference",
+                                        {
+                                            "view": "capell-block-library::blocks.catalog.gallery"
+                                        }
+                                    ],
+                                    "renderer": null,
+                                    "replacementKey": null,
+                                    "safeForPublicOutput": true,
+                                    "schemaVersion": 1,
+                                    "screenshots": [
+                                        [
+                                            "Capell\\BlockLibrary\\Data\\BlockScreenshotData",
+                                            {
+                                                "alt": "Gallery block admin screenshot",
+                                                "caption": "Gallery block admin preview",
+                                                "path": "docs/screenshots/block-library-admin-gallery.png",
+                                                "variant": null
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\BlockLibrary\\Data\\BlockScreenshotData",
+                                            {
+                                                "alt": "Gallery block frontend screenshot",
+                                                "caption": "Gallery block frontend preview",
+                                                "path": "docs/screenshots/block-library-frontend-gallery.png",
+                                                "variant": null
+                                            }
+                                        ]
+                                    ],
+                                    "settings": [],
+                                    "sourcePackage": "capell-app/block-library",
+                                    "variants": [
+                                        [
+                                            "Capell\\BlockLibrary\\Data\\BlockVariantData",
+                                            {
+                                                "accessibilityRules": [],
+                                                "allowedSettings": [],
+                                                "defaultSettings": [],
+                                                "descriptionKey": null,
+                                                "key": [
+                                                    "Capell\\BlockLibrary\\Data\\BlockVariantKey",
+                                                    []
+                                                ],
+                                                "labelKey": "capell-block-library::blocks.variants.default",
+                                                "responsiveFallback": []
+                                            }
+                                        ]
+                                    ],
+                                    "view": "capell-block-library::blocks.catalog.gallery"
+                                }
+                            ],
                             "hero": [
                                 "Capell\\BlockLibrary\\Data\\BlockDefinitionData",
                                 {
@@ -2367,6 +2534,240 @@
                                         ]
                                     ],
                                     "view": "capell-block-library::blocks.catalog.logos"
+                                }
+                            ],
+                            "media_split": [
+                                "Capell\\BlockLibrary\\Data\\BlockDefinitionData",
+                                {
+                                    "accessibilityContract": [
+                                        "Capell\\BlockLibrary\\Data\\BlockAccessibilityContractData",
+                                        {
+                                            "contrastPairs": [
+                                                "Text foreground and section background tokens meet WCAG AA contrast.",
+                                                "Interactive states preserve visible focus and hover contrast."
+                                            ],
+                                            "keyboardRules": [
+                                                "Expose links, buttons, tabs, accordions, and disclosures through native focusable controls.",
+                                                "Do not require pointer-only interaction for any public action."
+                                            ],
+                                            "mediaRules": [
+                                                "Images and logos require descriptive alternative text or explicit decorative treatment.",
+                                                "Motion, counters, and decorative dividers remain understandable when animation is unavailable."
+                                            ],
+                                            "semanticRules": [
+                                                "Render exactly one section landmark with a visible heading when a title is present.",
+                                                "Keep heading hierarchy controlled by the host page; do not emit a hard-coded h1."
+                                            ]
+                                        }
+                                    ],
+                                    "category": "foundation",
+                                    "compatibility": [
+                                        "Capell\\BlockLibrary\\Data\\BlockCompatibilityData",
+                                        {
+                                            "requiredPackages": [],
+                                            "requiresAccessibleTokenPairs": true,
+                                            "themeKeys": [],
+                                            "unsupportedThemeKeys": []
+                                        }
+                                    ],
+                                    "contentContract": [
+                                        "Capell\\BlockLibrary\\Data\\BlockContentContractData",
+                                        {
+                                            "accessibilityRules": [],
+                                            "allowEmptyCta": true,
+                                            "imageRatios": [],
+                                            "maxItems": null,
+                                            "optionalFields": [],
+                                            "requiredFields": [],
+                                            "requiresCta": false
+                                        }
+                                    ],
+                                    "defaultSettings": [],
+                                    "defaultVariant": [
+                                        "Capell\\BlockLibrary\\Data\\BlockVariantKey",
+                                        []
+                                    ],
+                                    "defaults": [],
+                                    "demoContentProvider": "Capell\\BlockLibrary\\Support\\DefaultBlockContentProvider",
+                                    "deprecated": false,
+                                    "deprecationNote": null,
+                                    "description": "Text beside an image, with the image on either side.",
+                                    "fixtureProvider": "Capell\\BlockLibrary\\Support\\DefaultBlockContentProvider",
+                                    "key": "media_split",
+                                    "label": "Media and text block",
+                                    "previewView": [
+                                        "Capell\\BlockLibrary\\Data\\AdminPreviewBlockViewReference",
+                                        {
+                                            "view": "capell-block-library::blocks.catalog.media-split"
+                                        }
+                                    ],
+                                    "publicView": [
+                                        "Capell\\BlockLibrary\\Data\\PublicBlockViewReference",
+                                        {
+                                            "view": "capell-block-library::blocks.catalog.media-split"
+                                        }
+                                    ],
+                                    "renderer": null,
+                                    "replacementKey": null,
+                                    "safeForPublicOutput": true,
+                                    "schemaVersion": 1,
+                                    "screenshots": [
+                                        [
+                                            "Capell\\BlockLibrary\\Data\\BlockScreenshotData",
+                                            {
+                                                "alt": "Media and text block admin screenshot",
+                                                "caption": "Media and text block admin preview",
+                                                "path": "docs/screenshots/block-library-admin-media-split.png",
+                                                "variant": null
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\BlockLibrary\\Data\\BlockScreenshotData",
+                                            {
+                                                "alt": "Media and text block frontend screenshot",
+                                                "caption": "Media and text block frontend preview",
+                                                "path": "docs/screenshots/block-library-frontend-media-split.png",
+                                                "variant": null
+                                            }
+                                        ]
+                                    ],
+                                    "settings": [],
+                                    "sourcePackage": "capell-app/block-library",
+                                    "variants": [
+                                        [
+                                            "Capell\\BlockLibrary\\Data\\BlockVariantData",
+                                            {
+                                                "accessibilityRules": [],
+                                                "allowedSettings": [],
+                                                "defaultSettings": [],
+                                                "descriptionKey": null,
+                                                "key": [
+                                                    "Capell\\BlockLibrary\\Data\\BlockVariantKey",
+                                                    []
+                                                ],
+                                                "labelKey": "capell-block-library::blocks.variants.default",
+                                                "responsiveFallback": []
+                                            }
+                                        ]
+                                    ],
+                                    "view": "capell-block-library::blocks.catalog.media-split"
+                                }
+                            ],
+                            "newsletter": [
+                                "Capell\\BlockLibrary\\Data\\BlockDefinitionData",
+                                {
+                                    "accessibilityContract": [
+                                        "Capell\\BlockLibrary\\Data\\BlockAccessibilityContractData",
+                                        {
+                                            "contrastPairs": [
+                                                "Text foreground and section background tokens meet WCAG AA contrast.",
+                                                "Interactive states preserve visible focus and hover contrast."
+                                            ],
+                                            "keyboardRules": [
+                                                "Expose links, buttons, tabs, accordions, and disclosures through native focusable controls.",
+                                                "Do not require pointer-only interaction for any public action."
+                                            ],
+                                            "mediaRules": [
+                                                "Images and logos require descriptive alternative text or explicit decorative treatment.",
+                                                "Motion, counters, and decorative dividers remain understandable when animation is unavailable."
+                                            ],
+                                            "semanticRules": [
+                                                "Render exactly one section landmark with a visible heading when a title is present.",
+                                                "Keep heading hierarchy controlled by the host page; do not emit a hard-coded h1."
+                                            ]
+                                        }
+                                    ],
+                                    "category": "foundation",
+                                    "compatibility": [
+                                        "Capell\\BlockLibrary\\Data\\BlockCompatibilityData",
+                                        {
+                                            "requiredPackages": [],
+                                            "requiresAccessibleTokenPairs": true,
+                                            "themeKeys": [],
+                                            "unsupportedThemeKeys": []
+                                        }
+                                    ],
+                                    "contentContract": [
+                                        "Capell\\BlockLibrary\\Data\\BlockContentContractData",
+                                        {
+                                            "accessibilityRules": [],
+                                            "allowEmptyCta": true,
+                                            "imageRatios": [],
+                                            "maxItems": null,
+                                            "optionalFields": [],
+                                            "requiredFields": [],
+                                            "requiresCta": false
+                                        }
+                                    ],
+                                    "defaultSettings": [],
+                                    "defaultVariant": [
+                                        "Capell\\BlockLibrary\\Data\\BlockVariantKey",
+                                        []
+                                    ],
+                                    "defaults": [],
+                                    "demoContentProvider": "Capell\\BlockLibrary\\Support\\DefaultBlockContentProvider",
+                                    "deprecated": false,
+                                    "deprecationNote": null,
+                                    "description": "Email sign-up that uses the Newsletter package, or a link when it is not installed.",
+                                    "fixtureProvider": "Capell\\BlockLibrary\\Support\\DefaultBlockContentProvider",
+                                    "key": "newsletter",
+                                    "label": "Newsletter block",
+                                    "previewView": [
+                                        "Capell\\BlockLibrary\\Data\\AdminPreviewBlockViewReference",
+                                        {
+                                            "view": "capell-block-library::blocks.catalog.newsletter"
+                                        }
+                                    ],
+                                    "publicView": [
+                                        "Capell\\BlockLibrary\\Data\\PublicBlockViewReference",
+                                        {
+                                            "view": "capell-block-library::blocks.catalog.newsletter"
+                                        }
+                                    ],
+                                    "renderer": null,
+                                    "replacementKey": null,
+                                    "safeForPublicOutput": true,
+                                    "schemaVersion": 1,
+                                    "screenshots": [
+                                        [
+                                            "Capell\\BlockLibrary\\Data\\BlockScreenshotData",
+                                            {
+                                                "alt": "Newsletter block admin screenshot",
+                                                "caption": "Newsletter block admin preview",
+                                                "path": "docs/screenshots/block-library-admin-newsletter.png",
+                                                "variant": null
+                                            }
+                                        ],
+                                        [
+                                            "Capell\\BlockLibrary\\Data\\BlockScreenshotData",
+                                            {
+                                                "alt": "Newsletter block frontend screenshot",
+                                                "caption": "Newsletter block frontend preview",
+                                                "path": "docs/screenshots/block-library-frontend-newsletter.png",
+                                                "variant": null
+                                            }
+                                        ]
+                                    ],
+                                    "settings": [],
+                                    "sourcePackage": "capell-app/block-library",
+                                    "variants": [
+                                        [
+                                            "Capell\\BlockLibrary\\Data\\BlockVariantData",
+                                            {
+                                                "accessibilityRules": [],
+                                                "allowedSettings": [],
+                                                "defaultSettings": [],
+                                                "descriptionKey": null,
+                                                "key": [
+                                                    "Capell\\BlockLibrary\\Data\\BlockVariantKey",
+                                                    []
+                                                ],
+                                                "labelKey": "capell-block-library::blocks.variants.default",
+                                                "responsiveFallback": []
+                                            }
+                                        ]
+                                    ],
+                                    "view": "capell-block-library::blocks.catalog.newsletter"
                                 }
                             ],
                             "pricing": [
@@ -3219,11 +3620,20 @@
                             "features": {
                                 "admin.filament": "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\FeaturesBlock"
                             },
+                            "gallery": {
+                                "admin.filament": "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\GalleryBlock"
+                            },
                             "hero": {
                                 "admin.filament": "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\HeroBlock"
                             },
                             "logos": {
                                 "admin.filament": "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\LogosBlock"
+                            },
+                            "media_split": {
+                                "admin.filament": "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\MediaSplitBlock"
+                            },
+                            "newsletter": {
+                                "admin.filament": "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\NewsletterBlock"
                             },
                             "pricing": {
                                 "admin.filament": "Capell\\BlockLibrary\\Filament\\BuilderBlocks\\PricingBlock"
@@ -3280,6 +3690,20 @@
                                     "model": "Capell\\LayoutBuilder\\Models\\Widget",
                                     "name": "widget"
                                 }
+                            ]
+                        },
+                        "vendorAssets": {
+                            "tailwind_source": [
+                                [
+                                    "Capell\\Core\\Data\\VendorAssetData",
+                                    {
+                                        "condition": null,
+                                        "packageName": "capell-app/block-library",
+                                        "secondaryValue": null,
+                                        "type": "tailwind_source",
+                                        "value": "resources/views/**/*.blade.php"
+                                    }
+                                ]
                             ]
                         }
                     },
@@ -4640,6 +5064,9 @@
                     ]
                 ],
                 "tagged-consumers": {
+                    "capell-admin:new-page-form": [
+                        "Capell\\LayoutBuilder\\Filament\\Extenders\\LayoutBuilderNewPageFormExtender"
+                    ],
                     "capell.admin.block_picker_metadata_provider": [
                         "Capell\\BlockLibrary\\Support\\BlockPickerMetadataAdapter"
                     ],
@@ -4654,9 +5081,15 @@
                     ],
                     "capell.page_schema.extenders": [
                         "Capell\\LayoutBuilder\\Filament\\Resources\\Pages\\Schemas\\Extenders\\PageSchemaExtender"
+                    ],
+                    "capell.security.csp_hash_source_provider": [
+                        "Capell\\BlockLibrary\\Support\\BlockThemeTokens"
                     ]
                 },
                 "tags": {
+                    "capell-admin:new-page-form": [
+                        "Capell\\LayoutBuilder\\Filament\\Extenders\\LayoutBuilderNewPageFormExtender"
+                    ],
                     "capell.admin.block_picker_metadata_provider": [
                         "Capell\\BlockLibrary\\Support\\BlockPickerMetadataAdapter"
                     ],
@@ -4671,8 +5104,23 @@
                     ],
                     "capell.page_schema.extenders": [
                         "Capell\\LayoutBuilder\\Filament\\Resources\\Pages\\Schemas\\Extenders\\PageSchemaExtender"
+                    ],
+                    "capell.security.csp_hash_source_provider": [
+                        "Capell\\BlockLibrary\\Support\\BlockThemeTokens"
                     ]
                 },
+                "vendor-assets": [
+                    [
+                        "Capell\\Core\\Data\\VendorAssetData",
+                        {
+                            "condition": null,
+                            "packageName": "capell-app/block-library",
+                            "secondaryValue": null,
+                            "type": "tailwind_source",
+                            "value": "resources/views/**/*.blade.php"
+                        }
+                    ]
+                ],
                 "views": {
                     "4f15f8015242395262c24b5ea24db9e6": [
                         "<package>/resources/views"

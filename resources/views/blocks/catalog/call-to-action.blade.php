@@ -5,6 +5,8 @@
     $alignment = $meta['alignment'] ?? 'center';
 @endphp
 
+@include('capell-block-library::blocks.tokens')
+
 <section
     @class([
     'capell-section-call-to-action',
@@ -16,7 +18,11 @@
 ])
 >
     @if ($title)
-        <h2 class="text-3xl font-bold">{{ $title }}</h2>
+        <h2
+            class="text-3xl font-[family-name:var(--capell-block-font-display,inherit)] font-bold"
+        >
+            {{ $title }}
+        </h2>
     @endif
 
     @if ($summary)
@@ -59,7 +65,7 @@
 
                         <button
                             type="submit"
-                            class="inline-flex rounded bg-slate-950 px-5 py-3 font-semibold text-white"
+                            class="inline-flex rounded-[var(--capell-block-radius,0.625rem)] bg-[var(--capell-block-accent,light-dark(#1c1917,#fafaf9))] px-5 py-3 font-semibold text-[var(--capell-block-accent-ink,light-dark(#fff,#1c1917))]"
                         >
                             {{ $action['label'] ?? '' }}
                         </button>
@@ -73,7 +79,7 @@
 
                 <a
                     href="{{ $action['url'] }}"
-                    class="inline-flex rounded bg-slate-950 px-5 py-3 font-semibold text-white"
+                    class="inline-flex rounded-[var(--capell-block-radius,0.625rem)] bg-[var(--capell-block-accent,light-dark(#1c1917,#fafaf9))] px-5 py-3 font-semibold text-[var(--capell-block-accent-ink,light-dark(#fff,#1c1917))]"
                 >
                     {{ $action['label'] ?? '' }}
                 </a>
@@ -82,7 +88,7 @@
             @if ($actions === [] && $url && $linkText)
                 <a
                     href="{{ $url }}"
-                    class="inline-flex rounded bg-slate-950 px-5 py-3 font-semibold text-white"
+                    class="inline-flex rounded-[var(--capell-block-radius,0.625rem)] bg-[var(--capell-block-accent,light-dark(#1c1917,#fafaf9))] px-5 py-3 font-semibold text-[var(--capell-block-accent-ink,light-dark(#fff,#1c1917))]"
                 >
                     {{ $linkText }}
                 </a>

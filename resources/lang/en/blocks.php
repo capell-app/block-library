@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
     'buttons' => [
         'read_more' => 'Read more',
+        'subscribe' => 'Subscribe',
     ],
     'catalog' => [
         'accordion' => [
@@ -75,8 +76,31 @@ return [
             'description' => 'Reusable timeline content block.',
             'label' => 'Timeline block',
         ],
+        'gallery' => [
+            'description' => 'Image grid or masonry wall with optional captions.',
+            'label' => 'Gallery block',
+        ],
+        'media_split' => [
+            'description' => 'Text beside an image, with the image on either side.',
+            'label' => 'Media and text block',
+        ],
+        'newsletter' => [
+            'description' => 'Email sign-up that uses the Newsletter package, or a link when it is not installed.',
+            'label' => 'Newsletter block',
+        ],
     ],
     'fields' => [
+        'gallery_layout_grid' => 'Even grid',
+        'gallery_layout_masonry' => 'Masonry',
+        'hero_layout_centered' => 'Centred',
+        'hero_layout_split' => 'Text and image side by side',
+        'hero_layout_media' => 'Text over a full image',
+        'images' => 'Images',
+        'layout' => 'Layout',
+        'media_position' => 'Image side',
+        'media_position_left' => 'Image on the left',
+        'media_position_right' => 'Image on the right',
+        'note' => 'Note under the form',
         'block_images' => 'Block images',
         'block_images_helper' => 'Upload and save images, then choose an image for each item.',
         'image' => 'Image',

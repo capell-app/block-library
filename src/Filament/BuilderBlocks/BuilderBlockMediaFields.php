@@ -56,13 +56,14 @@ final class BuilderBlockMediaFields
         ];
     }
 
-    public static function image(): Select
+    /** @param  string  $mediaKeyPath  Where the block's media key sits relative to this field: repeater items use the default. */
+    public static function image(string $mediaKeyPath = '../../media_key'): Select
     {
         return Select::make('image')
             ->label(__('capell-block-library::blocks.fields.image'))
             ->helperText(__('capell-block-library::helpers.BuilderBlockMediaFields.image'))
-            ->options(static function (?Model $record, Get $get): array {
-                $images = ResolveBuilderBlockMediaAction::run($record, $get('../../media_key'));
+            ->options(static function (?Model $record, Get $get) use ($mediaKeyPath): array {
+                $images = ResolveBuilderBlockMediaAction::run($record, $get($mediaKeyPath));
                 $options = [];
                 foreach ($images as $reference => $image) {
                     $options[$reference] = $image['alt'] ?: basename($image['url']);

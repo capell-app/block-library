@@ -7,7 +7,7 @@
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
     "launchStatus": "preview",
-    "description": "Seventeen ready-made blocks for the page editor, such as FAQ, pricing, team and testimonial.",
+    "description": "Twenty ready-made blocks for the page editor, such as hero, gallery, FAQ, pricing and newsletter.",
     "product": {
         "group": "Capell Essentials",
         "tier": "free",
@@ -129,7 +129,7 @@
     },
     "marketplace": {
         "summary": "Editors add an FAQ, a pricing table or a team section to a page from a picker and fill in its fields, with no developer needed.",
-        "description": "Give editors common page blocks without custom development. The set covers accordion, call to action, comparison, content, counter, divider, FAQ, features, hero, logos, pricing, stats, table, tabs, team, testimonial and timeline. Blocks appear in the editor's picker with a description and search words, and they ship with their own styling. Each block lives on the page where it is added. For one shared across many pages, see Content Sections. It arrives with Layout Builder.",
+        "description": "Give editors common page blocks without custom development. The set covers accordion, call to action, comparison, content, counter, divider, FAQ, features, gallery, hero, logos, media and text, newsletter, pricing, stats, table, tabs, team, testimonial and timeline. Blocks appear in the editor's picker with a description and search words, and they ship with their own styling. Each block lives on the page where it is added. For one shared across many pages, see Content Sections. It arrives with Layout Builder.",
         "problem": "I don't want to wait for a developer every time a page needs an FAQ, a pricing table or a team section.",
         "outcome": "A page gains an FAQ, pricing table or team section from the picker, with fields the editor fills in.",
         "faq": [
@@ -223,12 +223,27 @@
             },
             {
                 "type": "builder-block",
+                "key": "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\GalleryBlock",
+                "providerBucket": "admin"
+            },
+            {
+                "type": "builder-block",
                 "key": "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\HeroBlock",
                 "providerBucket": "admin"
             },
             {
                 "type": "builder-block",
                 "key": "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\LogosBlock",
+                "providerBucket": "admin"
+            },
+            {
+                "type": "builder-block",
+                "key": "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\MediaSplitBlock",
+                "providerBucket": "admin"
+            },
+            {
+                "type": "builder-block",
+                "key": "builder-block:Capell\\BlockLibrary\\Filament\\BuilderBlocks\\NewsletterBlock",
                 "providerBucket": "admin"
             },
             {

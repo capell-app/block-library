@@ -33,8 +33,11 @@ Block Library is an **Available** Capell package in the **Capell Essentials** pr
 - `DividerBlock`
 - `FaqBlock`
 - `FeaturesBlock`
+- `GalleryBlock`
 - `HeroBlock`
 - `LogosBlock`
+- `MediaSplitBlock`
+- `NewsletterBlock`
 - `PricingBlock`
 - `StatsBlock`
 - `TableBlock`
@@ -113,8 +116,11 @@ Block Library is an **Available** Capell package in the **Capell Essentials** pr
 - `packages/block-library/resources/views/blocks/catalog/divider.blade.php`
 - `packages/block-library/resources/views/blocks/catalog/faq.blade.php`
 - `packages/block-library/resources/views/blocks/catalog/features.blade.php`
+- `packages/block-library/resources/views/blocks/catalog/gallery.blade.php`
 - `packages/block-library/resources/views/blocks/catalog/hero.blade.php`
 - `packages/block-library/resources/views/blocks/catalog/logos.blade.php`
+- `packages/block-library/resources/views/blocks/catalog/media-split.blade.php`
+- `packages/block-library/resources/views/blocks/catalog/newsletter.blade.php`
 - `packages/block-library/resources/views/blocks/catalog/pricing.blade.php`
 - `packages/block-library/resources/views/blocks/catalog/stats.blade.php`
 - `packages/block-library/resources/views/blocks/catalog/table.blade.php`
@@ -123,6 +129,7 @@ Block Library is an **Available** Capell package in the **Capell Essentials** pr
 - `packages/block-library/resources/views/blocks/catalog/testimonial.blade.php`
 - `packages/block-library/resources/views/blocks/catalog/timeline.blade.php`
 - `packages/block-library/resources/views/blocks/fallback.blade.php`
+- `packages/block-library/resources/views/blocks/tokens.blade.php`
 - `packages/block-library/resources/views/blocks/variants/default.blade.php`
 - `packages/block-library/resources/views/builder/accordion.blade.php`
 - `packages/block-library/resources/views/builder/call-to-action.blade.php`
@@ -131,8 +138,11 @@ Block Library is an **Available** Capell package in the **Capell Essentials** pr
 - `packages/block-library/resources/views/builder/divider.blade.php`
 - `packages/block-library/resources/views/builder/faq.blade.php`
 - `packages/block-library/resources/views/builder/features.blade.php`
+- `packages/block-library/resources/views/builder/gallery.blade.php`
 - `packages/block-library/resources/views/builder/hero.blade.php`
 - `packages/block-library/resources/views/builder/logos.blade.php`
+- `packages/block-library/resources/views/builder/media-split.blade.php`
+- `packages/block-library/resources/views/builder/newsletter.blade.php`
 - `packages/block-library/resources/views/builder/pricing.blade.php`
 - `packages/block-library/resources/views/builder/stats.blade.php`
 - `packages/block-library/resources/views/builder/table.blade.php`

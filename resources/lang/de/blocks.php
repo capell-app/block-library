@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
     'buttons' => [
         'read_more' => 'Weiterlesen',
+        'subscribe' => 'Abonnieren',
     ],
     'catalog' => [
         'accordion' => [
@@ -75,8 +76,31 @@ return [
             'description' => 'Wiederverwendbarer Zeitleisten-Inhaltsblock.',
             'label' => 'Zeitleistenblock',
         ],
+        'gallery' => [
+            'description' => 'Bildraster oder Masonry-Wand mit optionalen Bildunterschriften.',
+            'label' => 'Galerie-Block',
+        ],
+        'media_split' => [
+            'description' => 'Text neben einem Bild, das Bild links oder rechts.',
+            'label' => 'Medien-und-Text-Block',
+        ],
+        'newsletter' => [
+            'description' => 'E-Mail-Anmeldung über das Newsletter-Paket oder ein Link, wenn es nicht installiert ist.',
+            'label' => 'Newsletter-Block',
+        ],
     ],
     'fields' => [
+        'gallery_layout_grid' => 'Gleichmäßiges Raster',
+        'gallery_layout_masonry' => 'Masonry',
+        'hero_layout_centered' => 'Zentriert',
+        'hero_layout_split' => 'Text und Bild nebeneinander',
+        'hero_layout_media' => 'Text über einem vollen Bild',
+        'images' => 'Bilder',
+        'layout' => 'Layout',
+        'media_position' => 'Bildseite',
+        'media_position_left' => 'Bild links',
+        'media_position_right' => 'Bild rechts',
+        'note' => 'Hinweis unter dem Formular',
         'block_images' => 'Blockbilder',
         'block_images_helper' => 'Laden Sie Bilder hoch und speichern Sie diese. Wählen Sie anschließend für jeden Eintrag ein Bild aus.',
         'image' => 'Bild',

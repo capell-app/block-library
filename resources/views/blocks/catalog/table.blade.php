@@ -5,9 +5,15 @@
     $rows = is_array($meta['rows'] ?? null) ? $meta['rows'] : [];
 @endphp
 
+@include('capell-block-library::blocks.tokens')
+
 <section {{ $attributes->merge(['class' => 'section section-table']) }}>
     @if ($title)
-        <h2 class="mb-6 text-3xl font-bold">{{ $title }}</h2>
+        <h2
+            class="mb-6 text-3xl font-[family-name:var(--capell-block-font-display,inherit)] font-bold"
+        >
+            {{ $title }}
+        </h2>
     @endif
 
     <div class="overflow-x-auto">

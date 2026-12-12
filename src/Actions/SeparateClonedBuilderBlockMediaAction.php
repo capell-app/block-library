@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Capell\BlockLibrary\Actions;
 
 use Capell\Admin\Filament\Components\Forms\Editor\ContentBuilder;
+use Capell\BlockLibrary\Support\BuilderBlockFields;
 use Capell\Core\Models\Media;
 use Capell\Core\Models\Translation;
 use Illuminate\Database\Eloquent\Collection;
@@ -36,7 +37,7 @@ final class SeparateClonedBuilderBlockMediaAction
         $stagedCollections = [];
         try {
             foreach ($state as $index => $block) {
-                if (! is_array($block) || ! in_array($block['type'] ?? null, ['logos', 'team'], true) || ! is_array($block['data'] ?? null)) {
+                if (! is_array($block) || ! BuilderBlockFields::ownsMedia($block['type'] ?? null) || ! is_array($block['data'] ?? null)) {
                     continue;
                 }
 

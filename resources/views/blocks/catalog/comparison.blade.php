@@ -5,9 +5,15 @@
     $rows = is_array($meta['rows'] ?? null) ? $meta['rows'] : [];
 @endphp
 
+@include('capell-block-library::blocks.tokens')
+
 <section {{ $attributes->merge(['class' => 'section section-comparison']) }}>
     @if ($title)
-        <h2 class="mb-6 text-3xl font-bold">{{ $title }}</h2>
+        <h2
+            class="mb-6 text-3xl font-[family-name:var(--capell-block-font-display,inherit)] font-bold"
+        >
+            {{ $title }}
+        </h2>
     @endif
 
     <div class="overflow-x-auto">
@@ -17,7 +23,7 @@
                     <th class="border p-3 text-left"></th>
                     @foreach ($columns as $column)
                         <th
-                            @class(['border p-3 text-left', 'bg-slate-950 text-white' => (bool) ($column['highlighted'] ?? false)])
+                            @class(['border p-3 text-left', 'bg-[var(--capell-block-accent,light-dark(#1c1917,#fafaf9))] text-[var(--capell-block-accent-ink,light-dark(#fff,#1c1917))]' => (bool) ($column['highlighted'] ?? false)])
                         >
                             {{ $column['heading'] ?? '' }}
                             @if (filled($column['description'] ?? null))

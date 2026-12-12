@@ -20,6 +20,12 @@ return [
         'price' => 'Enter the price as it should appear, including any currency symbol.',
         'action_url' => 'Enter the destination for this plan button.',
         'date' => 'Enter the date text as it should appear beside the milestone.',
+        'gallery_layout' => 'Even grid crops images to the same shape. Masonry keeps each image at its own height.',
+        'hero_layout' => 'Side by side and full-image layouts need an image; without one the hero shows centred.',
+        'media_position' => 'Choose which side the image sits on wide screens. On phones the text always comes first.',
+        'newsletter_button_label' => 'Shown on the link when the Newsletter package is not installed. Leave empty to use Subscribe.',
+        'newsletter_url' => 'Where the link goes if the Newsletter package is not installed. Once installed, the sign-up form replaces it.',
+        'newsletter_note' => 'A short line under the form, such as how often you send email.',
     ],
     'BuilderBlockMediaFields' => [
         'image' => 'Choose an image uploaded to this block.',

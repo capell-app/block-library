@@ -9,7 +9,9 @@ use Capell\BlockLibrary\Contracts\FilamentBuilderBlock;
 use Capell\BlockLibrary\Enums\BlockAlignment;
 use Capell\BlockLibrary\Enums\BlockColumnCount;
 use Capell\BlockLibrary\Enums\BlockDividerStyle;
+use Capell\BlockLibrary\Enums\BlockGalleryLayout;
 use Capell\BlockLibrary\Enums\BlockHeadingLevel;
+use Capell\BlockLibrary\Enums\BlockHeroLayout;
 use Capell\BlockLibrary\Support\DefaultBlockCatalog;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -124,7 +126,27 @@ abstract class AbstractCatalogBuilderBlock implements FilamentBuilderBlock, Fila
                     TextInput::make('url')->label(__('capell-block-library::blocks.fields.url')),
                 ]),
             ],
+            'gallery' => [
+                ...BuilderBlockMediaFields::uploads(),
+                Select::make('layout')
+                    ->label(__('capell-block-library::blocks.fields.layout'))
+                    ->helperText(__('capell-block-library::helpers.AbstractCatalogBuilderBlock.gallery_layout'))
+                    ->options(BlockGalleryLayout::class)
+                    ->default(BlockGalleryLayout::Grid->value),
+                static::columnsSelect(),
+                static::itemsRepeater('images', [
+                    BuilderBlockMediaFields::image(),
+                    TextInput::make('caption')->label(__('capell-block-library::blocks.fields.caption'))->maxLength(200),
+                ]),
+            ],
             'hero' => [
+                Select::make('layout')
+                    ->label(__('capell-block-library::blocks.fields.layout'))
+                    ->helperText(__('capell-block-library::helpers.AbstractCatalogBuilderBlock.hero_layout'))
+                    ->options(BlockHeroLayout::class)
+                    ->default(BlockHeroLayout::Centered->value),
+                ...BuilderBlockMediaFields::uploads(),
+                BuilderBlockMediaFields::image('media_key'),
                 Select::make('alignment')
                     ->label(__('capell-block-library::blocks.fields.alignment'))
                     ->helperText(__('capell-block-library::helpers.AbstractCatalogBuilderBlock.alignment'))
@@ -150,6 +172,36 @@ abstract class AbstractCatalogBuilderBlock implements FilamentBuilderBlock, Fila
                     TextInput::make('name')->label(__('capell-block-library::blocks.fields.name'))->required(),
                     TextInput::make('url')->label(__('capell-block-library::blocks.fields.url')),
                 ]),
+            ],
+            'media_split' => [
+                ...BuilderBlockMediaFields::uploads(),
+                BuilderBlockMediaFields::image('media_key'),
+                Select::make('media_position')
+                    ->label(__('capell-block-library::blocks.fields.media_position'))
+                    ->helperText(__('capell-block-library::helpers.AbstractCatalogBuilderBlock.media_position'))
+                    ->options([
+                        'right' => __('capell-block-library::blocks.fields.media_position_right'),
+                        'left' => __('capell-block-library::blocks.fields.media_position_left'),
+                    ])
+                    ->default('right'),
+                TextInput::make('button_label')
+                    ->label(__('capell-block-library::blocks.fields.button_label'))
+                    ->helperText(__('capell-block-library::helpers.AbstractCatalogBuilderBlock.button_label'))
+                    ->maxLength(60),
+                TextInput::make('url')->label(__('capell-block-library::blocks.fields.url')),
+            ],
+            'newsletter' => [
+                TextInput::make('button_label')
+                    ->label(__('capell-block-library::blocks.fields.button_label'))
+                    ->helperText(__('capell-block-library::helpers.AbstractCatalogBuilderBlock.newsletter_button_label'))
+                    ->maxLength(60),
+                TextInput::make('url')
+                    ->label(__('capell-block-library::blocks.fields.url'))
+                    ->helperText(__('capell-block-library::helpers.AbstractCatalogBuilderBlock.newsletter_url')),
+                TextInput::make('note')
+                    ->label(__('capell-block-library::blocks.fields.note'))
+                    ->helperText(__('capell-block-library::helpers.AbstractCatalogBuilderBlock.newsletter_note'))
+                    ->maxLength(200),
             ],
             'pricing' => [
                 static::itemsRepeater('plans', [

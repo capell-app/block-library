@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Capell\BlockLibrary\Actions;
 
+use Capell\BlockLibrary\Support\BuilderBlockFields;
 use Capell\Core\Models\Media;
 use Capell\Core\Models\Translation;
 use Lorisleiva\Actions\Concerns\AsFake;
@@ -11,7 +12,7 @@ use Lorisleiva\Actions\Concerns\AsObject;
 use WeakMap;
 
 /**
- * Removes builder block media once no saved logos or team block refers to its
+ * Removes builder block media once no saved image-bearing block refers to its
  * collection. It reads the persisted content, never form state, and it only
  * ever touches `builder-block-{uuid}` collections owned by the given Translation's media owner, checked against
  * the saved content of every translation that shares it.
@@ -135,7 +136,7 @@ final class PruneUnreferencedBuilderBlockMediaAction
         $collections = [];
 
         foreach ($content as $block) {
-            if (! is_array($block) || ! in_array($block['type'] ?? null, ['logos', 'team'], true) || ! is_array($block['data'] ?? null)) {
+            if (! is_array($block) || ! BuilderBlockFields::ownsMedia($block['type'] ?? null) || ! is_array($block['data'] ?? null)) {
                 continue;
             }
 

@@ -20,6 +20,12 @@ return [
         'price' => 'Geben Sie den Preis so ein, wie er angezeigt werden soll, einschließlich eines Währungssymbols.',
         'action_url' => 'Geben Sie das Ziel für die Schaltfläche dieses Tarifs ein.',
         'date' => 'Geben Sie den Datumstext so ein, wie er neben dem Meilenstein angezeigt werden soll.',
+        'gallery_layout' => 'Das Raster schneidet Bilder auf dieselbe Form zu. Masonry behält die Höhe jedes Bildes.',
+        'hero_layout' => 'Nebeneinander und Vollbild brauchen ein Bild; ohne Bild erscheint der Hero zentriert.',
+        'media_position' => 'Auf breiten Bildschirmen steht das Bild auf dieser Seite. Auf Telefonen kommt der Text immer zuerst.',
+        'newsletter_button_label' => 'Text des Links, wenn das Newsletter-Paket nicht installiert ist. Leer lassen für Abonnieren.',
+        'newsletter_url' => 'Ziel des Links, wenn das Newsletter-Paket nicht installiert ist. Mit Newsletter ersetzt das Anmeldeformular den Link.',
+        'newsletter_note' => 'Eine kurze Zeile unter dem Formular, etwa wie oft Sie E-Mails senden.',
     ],
     'BuilderBlockMediaFields' => [
         'image' => 'Wählen Sie ein Bild, das in diesen Block hochgeladen wurde.',

@@ -9,7 +9,7 @@
         ]
     },
     {
-        "claim": "Seventeen ready-made blocks are in the picker, from FAQ and pricing to team and timeline.",
+        "claim": "Twenty ready-made blocks are in the picker, from FAQ and pricing to team and timeline.",
         "evidence": [
             "src/Support/DefaultBlockCatalog.php",
             "src/Filament/BuilderBlocks/FaqBlock.php",

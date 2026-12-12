@@ -8,7 +8,9 @@ use Capell\BlockLibrary\Data\BuilderBlockRenderData;
 use Capell\BlockLibrary\Enums\BlockAlignment;
 use Capell\BlockLibrary\Enums\BlockColumnCount;
 use Capell\BlockLibrary\Enums\BlockDividerStyle;
+use Capell\BlockLibrary\Enums\BlockGalleryLayout;
 use Capell\BlockLibrary\Enums\BlockHeadingLevel;
+use Capell\BlockLibrary\Enums\BlockHeroLayout;
 use Capell\BlockLibrary\Support\BuilderBlockFields;
 use Lorisleiva\Actions\Concerns\AsFake;
 use Lorisleiva\Actions\Concerns\AsObject;
@@ -31,6 +33,20 @@ final class BuildBuilderBlockRenderDataAction
             }
 
             $value = $state[$field] ?? null;
+            if ($field === 'image') {
+                $meta[$field] = $this->image($value, $images);
+
+                continue;
+            }
+
+            if ($field === 'layout') {
+                $meta[$field] = $type === 'gallery'
+                    ? (BlockGalleryLayout::tryFrom($this->text($value)) ?? BlockGalleryLayout::Grid)->value
+                    : (BlockHeroLayout::tryFrom($this->text($value)) ?? BlockHeroLayout::Centered)->value;
+
+                continue;
+            }
+
             if ($field === 'columns' && ! in_array($this->text($value), array_column(BlockColumnCount::cases(), 'value'), true)) {
                 $value = in_array($type, ['logos', 'stats'], true) ? '4' : '3';
             }
@@ -48,9 +64,7 @@ final class BuildBuilderBlockRenderDataAction
                 $row = [];
                 foreach ($fields as $field) {
                     if ($field === 'image') {
-                        $reference = $item[$field] ?? null;
-                        $image = is_string($reference) ? ($images[$reference] ?? null) : null;
-                        $row[$field] = $image !== null && $this->url($image['url']) !== '' ? $image : null;
+                        $row[$field] = $this->image($item[$field] ?? null, $images);
                     } else {
                         $value = $this->value($field, $item[$field] ?? null);
                         // An unsafe or empty link is absent, so the views never emit href="".
@@ -81,6 +95,17 @@ final class BuildBuilderBlockRenderDataAction
         }
 
         return $this->safeUrl($url) ? $url : '';
+    }
+
+    /**
+     * @param  array<string, array{url: string, alt: ?string, width?: int, height?: int}>  $images
+     * @return array{url: string, alt: ?string, width?: int, height?: int}|null
+     */
+    private function image(mixed $reference, array $images): ?array
+    {
+        $image = is_string($reference) ? ($images[$reference] ?? null) : null;
+
+        return $image !== null && $this->url($image['url']) !== '' ? $image : null;
     }
 
     private function safeUrl(string $url, int $depth = 0): bool
@@ -174,6 +199,7 @@ final class BuildBuilderBlockRenderDataAction
     {
         return match ($field) {
             'url', 'action_url' => $this->url($value),
+            'media_position' => $this->text($value) === 'left' ? 'left' : 'right',
             'alignment' => in_array($this->text($value), array_column(BlockAlignment::cases(), 'value'), true) ? $this->text($value) : BlockAlignment::Center->value,
             'columns' => in_array($this->text($value), array_column(BlockColumnCount::cases(), 'value'), true) ? $this->text($value) : BlockColumnCount::Three->value,
             'style' => in_array($this->text($value), array_column(BlockDividerStyle::cases(), 'value'), true) ? $this->text($value) : BlockDividerStyle::Line->value,

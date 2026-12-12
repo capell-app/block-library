@@ -1,4 +1,4 @@
-In the block picker on a page you are building, typing pricing finds a block with a field for each plan. Seventeen ready-made blocks are in the picker, from FAQ and pricing to team and timeline. A block belongs to the page you add it to, while a section from Content Sections is built once and shared across many pages.
+In the block picker on a page you are building, typing pricing finds a block with a field for each plan. Twenty ready-made blocks are in the picker, from FAQ and pricing to team and timeline. A block belongs to the page you add it to, while a section from Content Sections is built once and shared across many pages.
 
 Block Library arrives with Layout Builder, the page builder, which puts the blocks on public pages using Block Library's own templates. It has no screen or settings of its own, and its blocks appear in the page editor for anyone who can already edit the page.
 

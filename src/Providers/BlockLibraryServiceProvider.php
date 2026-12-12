@@ -19,10 +19,14 @@ use Capell\BlockLibrary\Contracts\BlockDefinitionProvider;
 use Capell\BlockLibrary\Enums\BuilderBlockTarget;
 use Capell\BlockLibrary\Support\BlockPickerMetadataAdapter;
 use Capell\BlockLibrary\Support\BlockRegistry;
+use Capell\BlockLibrary\Support\BlockThemeTokens;
 use Capell\BlockLibrary\Support\BuilderBlockDiscovery;
 use Capell\BlockLibrary\Support\BuilderBlockRegistry;
 use Capell\BlockLibrary\Support\DefaultBlockDefinitionProvider;
 use Capell\BlockLibrary\View\Components\BuilderBlock;
+use Capell\Core\Contracts\Security\ProvidesCspHashSources;
+use Capell\Core\Data\VendorAssetData;
+use Capell\Core\Facades\CapellCore;
 use Capell\Core\Models\Translation;
 use Capell\Core\Support\Extensions\ExtensionContributionReceiptRegistry;
 use Capell\Core\Support\Packages\AbstractPackageServiceProvider;
@@ -74,6 +78,10 @@ final class BlockLibraryServiceProvider extends AbstractPackageServiceProvider
     #[Override]
     protected function bootInstalledRuntime(): void
     {
+        // The public stylesheet is built only from registered sources, so without this the block classes never compile.
+        CapellCore::registerVendorAsset(VendorAssetData::tailwindSource('resources/views/**/*.blade.php', self::$packageName));
+        // Block views emit this static style; its hash lets a strict public CSP allow it in cached pages.
+        $this->app->tag([BlockThemeTokens::class], ProvidesCspHashSources::TAG);
         ContentBuilder::configureUsing(static function (ContentBuilder $component): void {
             $component->afterStateUpdated(static function (ContentBuilder $component): void {
                 SeparateClonedBuilderBlockMediaAction::run($component);
